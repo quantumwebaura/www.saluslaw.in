@@ -1,0 +1,9 @@
+official careers email address -> careersEmail
+replace this 
+
+export const contactDetails = {
+  email: 'deepakcs8013@gmail.com',
+  phone: '99999999999',
+  address: 'sfsf sd',
+  mapUrl: 'sfssf',
+};

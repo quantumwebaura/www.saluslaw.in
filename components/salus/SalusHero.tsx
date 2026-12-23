@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { gsap as Gsap } from "gsap";
 import SalusIntro from "./SalusIntro";
 import HeroCarousel from "./HeroCarousel";
-import { salusMotion } from "./motion-config";
+import { salusIntroVideo, salusMotion } from "./motion-config";
 
 // The small pre-hydration guard also recovers if the animation chunk cannot load.
 declare global {
@@ -123,9 +123,9 @@ export default function SalusHero() {
       else {
         video.muted = true;
         // The portrait clip preserves the intended framing on narrow tablets too.
-        video.src = window.matchMedia("(width < 768px), (768px <= width < 1024px) and (max-aspect-ratio: 4/5)").matches
-          ? "/videos/salus-loading-mobile.mp4"
-          : "/videos/salus-loading-desktop.mp4";
+        video.src = window.matchMedia(salusIntroVideo.portraitQuery).matches
+          ? salusIntroVideo.portrait.src
+          : salusIntroVideo.landscape.src;
         startPlayback = () => {
           if (disposed || finished || video.dataset.playing === "true" || !video.paused) return;
           void video.play().catch(error => {

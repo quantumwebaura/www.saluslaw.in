@@ -41,5 +41,3 @@ html[data-salus-intro=pending] .site-header .brand,html[data-salus-intro=pending
 @media(prefers-reduced-motion:reduce){
  .site-header .header-stacked-logo,.site-header .brand .header-horizontal-logo{transition:none}
 }
-
-.footer-brand{aspect-ratio:565.27 / 499.63;object-fit:contain}

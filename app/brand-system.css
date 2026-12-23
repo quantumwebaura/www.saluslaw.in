@@ -37,7 +37,13 @@ h1, h2 { color: var(--text-heading, var(--brand-brown)); }
   background: var(--salus-brown);
   color: var(--salus-ivory);
   --brand-line: rgb(220 216 207 / .24);
+  align-items: center;
+  row-gap: 20px;
+  padding-block: clamp(24px, 2.6vw, 36px) 16px;
 }
+.footer-brand { display: block; height: auto; }
+.footer-links { row-gap: 8px; }
+.footer-bottom { padding-top: 12px; }
 #practice-library.reading-room,
 #practice-library .reading-room-display {
   background: var(--brand-ivory);
@@ -127,9 +133,8 @@ h1, h2 { color: var(--text-heading, var(--brand-brown)); }
 
   .footer {
     grid-template-columns: clamp(94px, 28vw, 122px) minmax(0, 1fr);
-    align-items: center;
-    gap: 16px clamp(14px, 4vw, 24px);
-    padding-block: 26px 10px;
+    gap: 12px clamp(14px, 4vw, 24px);
+    padding-block: 22px 10px;
   }
 
   .footer > :first-child > a {
@@ -139,10 +144,7 @@ h1, h2 { color: var(--text-heading, var(--brand-brown)); }
   }
 
   .footer .footer-brand {
-    display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 617 / 201;
   }
 
   .footer .footer-statement .eyebrow {
@@ -188,7 +190,7 @@ h1, h2 { color: var(--text-heading, var(--brand-brown)); }
   .footer-bottom > span:empty {
     display: none;
   }
-
+ 
   .footer-bottom a {
     display: inline-flex;
     align-items: center;

@@ -47,7 +47,7 @@
 .salus-hero-scroll{display:flex;align-items:center;gap:20px;font-size:.62rem;letter-spacing:.08em}
 .salus-scroll-track{height:32px;width:1px;background:rgb(220 216 207 / .2);position:relative;overflow:hidden}.salus-scroll-track i{position:absolute;inset:0;background:var(--brand-ivory);animation:salus-scroll-line 3.4s ease-in-out infinite;transform-origin:top}
 .salus-hero-index-meta{text-align:right;font-size:.64rem;letter-spacing:.05em;line-height:1.9}.salus-hero-index-meta>span{display:block;font-size:.58rem;opacity:.5;letter-spacing:0}
-.salus-intro{position:fixed;inset:0;z-index:9999;width:100%;height:100vh;height:100dvh;overflow:hidden;margin:0;padding:0;background:#34211b;visibility:hidden;pointer-events:none;touch-action:none;transition:opacity 500ms ease-in-out}
+.salus-intro{position:fixed;inset:0;z-index:9999;width:100%;height:100vh;height:100dvh;overflow:hidden;margin:0;padding:0;background:var(--salus-intro-background);visibility:hidden;pointer-events:none;touch-action:none;transition:opacity 500ms ease-in-out}
 html:is([data-salus-intro=pending],[data-salus-intro=revealing]) .salus-intro{visibility:visible;pointer-events:auto}
 html[data-salus-intro=pending] .site-header-cinematic .brand,html[data-salus-intro=pending] .site-header-cinematic .nav,html[data-salus-intro=pending] .site-header-cinematic .header-caption,html[data-salus-intro=pending] .site-header-cinematic .menu-toggle{opacity:0;visibility:hidden}
 .salus-experience[data-ambient-paused=true] .salus-sculpture-float,.salus-experience[data-ambient-paused=true] .salus-scroll-track i{animation-play-state:paused}
