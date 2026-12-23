@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const request=fs.readFileSync('C:/Users/pc/.codex/attachments/4f0a14be-b311-47db-83d2-2720396ecd8e/Pasted text.txt','utf8');
+const json=JSON.parse(request.match(/```json\s*([\s\S]*?)```/)[1]);
+fs.mkdirSync('data',{recursive:true});fs.writeFileSync('data/works.json',JSON.stringify(json,null,2)+'\n');
+let data=fs.readFileSync('app/data.ts','utf8');
+data=data.replace('import { practiceDirectory } from "./practice-directory";\n','');
+const start=data.indexOf('export interface LibraryEntry');const end=data.indexOf('export const aboutPrinciples');
+data=data.slice(0,start)+data.slice(end);
+data=data.slice(0,data.indexOf('/** Practice-driven volumes.'));
+data=data.replaceAll('Legal Advisory & Consultancy','Legal Advice & Consultancy');
+fs.writeFileSync('app/data.ts',data);

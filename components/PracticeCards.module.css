@@ -1,0 +1,150 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
+  margin-top: clamp(24px, 3vw, 40px);
+  width: 100%;
+  font-family: var(--font-salus-body);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 32px);
+  border: 1px solid rgb(52 33 27 / 25%);
+  background: #dcd8cf;
+  color: #34211b;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgb(30 30 30 / 3%);
+  transition: transform 320ms ease, background-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms ease;
+}
+.number {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 36px;
+  height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  transition: transform 320ms ease;
+}
+.card .title {
+  margin: 25px 0 12px;
+  color: inherit;
+  font-family: var(--font-salus-display);
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transition: text-shadow 320ms ease;
+}
+.card .description {
+  margin: 0 0 26px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgb(52 33 27 / 25%);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  transition: transform 320ms ease;
+}
+.card:focus-visible {
+  outline: 2px solid #34211b;
+  outline-offset: 4px;
+  background: #34211b;
+  color: #dcd8cf;
+}
+.card:focus-visible::after, .card:active::after { transform: scaleX(1); }
+.card:active { background: #1e1e1e; color: #dcd8cf; }
+.card:focus-visible .action, .card:active .action { border-color: rgb(220 216 207 / 35%); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-5px); background: #34211b; color: #dcd8cf; box-shadow: 0 12px 24px rgb(30 30 30 / 12%); }
+  .card:hover::after { transform: scaleX(1); }
+  .card:hover .number { transform: translateY(-2px); }
+  .card:hover .title { text-shadow: 0.3px 0 currentColor; }
+  .card:hover .arrow { transform: translate(3px, -3px); }
+  .card:hover .action { border-color: rgb(220 216 207 / 35%); }
+}
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.grid.sectorsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+}
+.sectorsGrid .card { height: 100%; min-height: 330px; }
+@media (max-width: 760px) {
+  .grid.sectorsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+
+  .sectorsGrid .card {
+    height: auto;
+    min-height: 0;
+    padding: 16px clamp(14px, 4vw, 24px);
+  }
+
+  .sectorsGrid .card .title {
+    margin: 14px 0 8px;
+  }
+
+  .sectorsGrid .card .description {
+    margin-bottom: 14px;
+  }
+
+  .sectorsGrid .action {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .grid { gap: 12px; }
+  .card { padding: 17px 14px; }
+  .number { width: 30px; height: 30px; font-size: 11px; }
+  .card .title { margin-top: 20px; font-size: 22px; }
+  .card .description { font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+  .action { font-size: 12px; padding-top: 14px; }
+  .arrow { flex-basis: 15px; width: 15px; height: 15px; }
+}
+@media (max-width: 350px) {
+  .card { padding: 15px 10px; }
+  .card .title { font-size: 19px; }
+  .card .description { font-size: 13px; }
+  .action { font-size: 11px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::after, .number, .card .title, .arrow { transition: none; }
+  .card:hover, .card:hover .number, .card:hover .arrow { transform: none; }
+}

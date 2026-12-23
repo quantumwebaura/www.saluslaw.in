@@ -1,0 +1,47 @@
+{
+  "report": [
+    {
+      "width": 1920,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "11 links present"
+    },
+    {
+      "width": 1440,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "all 11 passed; canvas stable on scroll"
+    },
+    {
+      "width": 1024,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "11 links present"
+    },
+    {
+      "width": 768,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "11 links present"
+    },
+    {
+      "width": 390,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "all 11 passed; canvas stable on scroll"
+    },
+    {
+      "width": 375,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "11 links present"
+    },
+    {
+      "width": 360,
+      "headings": "single line, original serif / italic / brown",
+      "practice": "ivory intro, edge-to-edge dark books, no gap",
+      "interactions": "11 links present"
+    }
+  ],
+  "errors": []
+}

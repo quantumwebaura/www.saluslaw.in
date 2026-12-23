@@ -1,0 +1,45 @@
+/* One shared header on every route; page and hero styles remain independent. */
+:root{--site-header-height:78px}
+html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
+.site-header{position:fixed;top:0;left:0;z-index:1000;height:var(--site-header-height);width:100%;display:flex;align-items:center;gap:clamp(20px,2.2vw,32px);padding:0 var(--gutter);background:var(--brand-brown);color:var(--brand-ivory);border-bottom:1px solid rgb(220 216 207 / .18);transform:translateY(0);transition:transform 275ms ease-in-out}
+.site-header[data-scroll-hidden]:not(:has(.menu-toggle[aria-expanded=true], :focus-visible)),
+html:is([data-salus-intro=pending],[data-salus-intro=revealing]) .site-header{transform:translateY(-100%);pointer-events:none}
+.site-header .brand{width:118px;flex:0 0 118px}
+.site-header .brand img{display:block;width:100%;height:auto}
+.site-header .nav{margin-left:auto;color:var(--brand-ivory);background:var(--brand-brown);font-family:var(--font-functional)}
+.site-header .nav a{font-size:.9375rem;white-space:nowrap}
+.site-header .nav a:last-child{border:1px solid rgb(220 216 207 / .4);font-size:.875rem;padding:9px 18px;margin-left:10px}
+.site-header .nav a:last-child:after{display:none}
+.site-header .nav a:last-child:hover{background:var(--brand-ivory);color:var(--brand-brown)}
+.site-header .menu-toggle{color:var(--brand-ivory);border-color:rgb(220 216 207 / .3)}
+.skip-link{z-index:3000}
+/* Reserve the former header space on routes that start below the navbar. */
+.site-header:not([data-home]) + .route-content{margin-top:var(--site-header-height)}
+html[data-salus-intro=pending] .site-header .brand,html[data-salus-intro=pending] .site-header .nav,html[data-salus-intro=pending] .site-header .menu-toggle{opacity:0;visibility:hidden}
+@media(max-width:760px){
+ :root{--site-header-height:76px}
+ .site-header{height:var(--site-header-height);justify-content:space-between;gap:20px}
+ .site-header .brand{width:80px;flex-basis:80px}
+ .site-header .nav{top:var(--site-header-height);margin:0;background:var(--brand-brown);color:var(--brand-ivory);border-color:rgb(220 216 207 / .18)}
+ .site-header .nav a{font-size:1rem;padding:15px 0;white-space:normal}
+ .site-header .nav a[aria-current=page]{font-weight:600;text-decoration:underline;text-underline-offset:6px}
+ .site-header .nav a:last-child{margin:12px 0 0;padding:12px 16px;font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header{transition:none}
+ html[data-salus-intro=pending] .site-header .brand,html[data-salus-intro=pending] .site-header .nav,html[data-salus-intro=pending] .site-header .menu-toggle{opacity:1;visibility:visible}
+}
+
+/* Original logo images; the fixed footprint preserves intro landing
+   and navigation geometry. Fade out before revealing the other arrangement. */
+.site-header .brand{display:grid;grid-template-columns:100%;align-items:center}
+.site-header .header-stacked-logo,.site-header .header-horizontal-logo{grid-area:1 / 1;align-self:center;justify-self:start}
+.site-header .header-stacked-logo{opacity:1;visibility:visible;transition:opacity 160ms ease 160ms,visibility 0s linear 160ms}
+.site-header .brand .header-horizontal-logo{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 160ms ease,visibility 0s linear 160ms}
+.site-header[data-past-hero=true] .header-stacked-logo{opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s linear 160ms}
+.site-header[data-past-hero=true] .header-horizontal-logo{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 160ms ease 160ms,visibility 0s linear 160ms}
+@media(prefers-reduced-motion:reduce){
+ .site-header .header-stacked-logo,.site-header .brand .header-horizontal-logo{transition:none}
+}
+
+.footer-brand{aspect-ratio:565.27 / 499.63;object-fit:contain}

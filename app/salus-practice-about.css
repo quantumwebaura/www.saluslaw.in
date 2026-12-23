@@ -1,0 +1,1507 @@
+/* ==========================================================================
+   SALUS LAW — Creative Redesign: Practice Areas & About Us Sections
+   Brand Guidelines:
+     • Deep Brown:    #34211B (RGB: 52, 33, 27)
+     • Warm Ivory:    #DCD8CF (RGB: 220, 216, 207)
+     • Soft Charcoal: #1E1E1E (RGB: 30, 30, 30)
+   Typography:
+     • Display: Brillante Var / Playfair Display / Georgia / serif
+     • Body:    Source Sans 3 / sans-serif
+   ========================================================================== */
+
+:root {
+  --salus-brown: var(--brand-brown);
+  --salus-ivory: var(--brand-ivory);
+  --salus-charcoal: var(--brand-charcoal);
+  --salus-line-dark: rgba(52, 33, 27, 0.2);
+  --salus-line-light: rgba(220, 216, 207, 0.22);
+  --font-salus-display: var(--font-display);
+  --font-salus-body: var(--font-body);
+}
+
+/* ==========================================================================
+   PART 1: PRACTICE AREAS — INTERACTIVE PRACTICE GALLERY
+   ========================================================================== */
+
+.salus-interactive-gallery {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(24px, 3.5vw, 44px);
+  background: var(--salus-ivory);
+  border-top: 1px solid var(--salus-line-dark);
+}
+
+/* ── Gallery Meta Bar (Architectural Header Strip) ── */
+.gallery-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--salus-line-dark);
+  font-family: var(--font-salus-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--salus-brown);
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.meta-badge {
+  font-weight: 700;
+  color: var(--salus-brown);
+}
+
+.meta-divider {
+  opacity: 0.35;
+}
+
+.meta-subtitle {
+  opacity: 0.65;
+  letter-spacing: 0.08em;
+}
+
+.meta-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.meta-coordinate {
+  font-family: var(--font-salus-body);
+  font-size: 0.68rem;
+  opacity: 0.6;
+  letter-spacing: 0.06em;
+}
+
+.meta-active-indicator {
+  font-weight: 700;
+  padding: 4px 10px;
+  background: rgba(52, 33, 27, 0.07);
+  border: 1px solid var(--salus-line-dark);
+  letter-spacing: 0.14em;
+}
+
+/* ── Main Composition: Split Directory (Left) & Dynamic Showcase (Right) ── */
+.gallery-main-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: stretch;
+  padding: clamp(28px, 3.5vw, 48px) 0 clamp(40px, 5vw, 70px);
+}
+
+/* ── Left Side: Interactive Directory Navigation ── */
+.gallery-dir-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dir-items-list {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--salus-line-dark);
+}
+
+.dir-item-row {
+  position: relative;
+  border-top: 1px solid var(--salus-line-dark);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* When parent has an active item, subtly dim non-active items */
+.dir-items-list:hover .dir-item-row:not(:hover):not(.is-active) {
+  opacity: 0.38;
+}
+
+.dir-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: clamp(20px, 2.5vw, 28px) 16px clamp(20px, 2.5vw, 28px) 0;
+  color: var(--salus-brown);
+  cursor: pointer;
+  position: relative;
+  transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.dir-item-track-indicator {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--salus-brown);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dir-item-row.is-active .dir-item-track-indicator {
+  transform: scaleY(1);
+}
+
+.dir-item-row.is-active .dir-item-btn {
+  padding-left: 20px;
+  background: rgba(52, 33, 27, 0.04);
+}
+
+.dir-item-left {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.6vw, 20px);
+  flex: 1;
+}
+
+.dir-item-number {
+  font-family: var(--font-salus-display);
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  letter-spacing: -0.02em;
+  opacity: 0.45;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  min-width: 32px;
+}
+
+.dir-item-row.is-active .dir-item-number {
+  opacity: 1;
+  color: var(--salus-brown);
+  font-weight: 600;
+}
+
+.dir-item-dash {
+  font-family: var(--font-salus-display);
+  opacity: 0.35;
+  font-size: 1.2rem;
+}
+
+.dir-item-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dir-item-label {
+  font-family: var(--font-salus-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.55;
+}
+
+.dir-item-name {
+  font-family: var(--font-salus-display);
+  font-size: clamp(1.4rem, 2.1vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--salus-brown);
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.dir-item-row.is-active .dir-item-name {
+  color: var(--salus-brown);
+}
+
+.dir-item-right {
+  display: flex;
+  align-items: center;
+}
+
+.dir-item-arrow {
+  font-family: var(--font-salus-display);
+  font-size: 1.4rem;
+  line-height: 1;
+  opacity: 0.25;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.dir-item-row.is-active .dir-item-arrow {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+/* Mobile Accordion Expansion (Hidden on Desktop) */
+.dir-item-mobile-content {
+  display: none;
+  padding: 0 16px 24px 20px;
+  background: rgba(52, 33, 27, 0.03);
+  animation: salus-fade-in 0.35s ease both;
+}
+
+.dir-mobile-desc {
+  font-family: var(--font-salus-body);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--salus-brown);
+  margin-bottom: 16px;
+}
+
+.dir-mobile-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mobile-svc-pill {
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  background: rgba(52, 33, 27, 0.06);
+  border: 1px solid var(--salus-line-dark);
+  color: var(--salus-brown);
+}
+
+.dir-mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--salus-brown);
+  color: var(--salus-ivory);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Desktop Step Index Progress Track */
+.dir-progress-rail {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--salus-line-dark);
+  position: relative;
+}
+
+.rail-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 10px;
+}
+
+.rail-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--salus-brown);
+  background: var(--salus-ivory);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.rail-step-dot.is-current {
+  background: var(--salus-brown);
+  transform: scale(1.35);
+}
+
+.rail-progress-bar {
+  height: 2px;
+  background: var(--salus-brown);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Right Side: Dynamic Visual Showcase ── */
+.gallery-showcase-pane {
+  position: relative;
+  background: var(--salus-brown);
+  color: var(--salus-ivory);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 620px;
+  padding: clamp(36px, 4.5vw, 56px);
+  box-shadow: 0 24px 60px rgba(52, 33, 27, 0.16);
+}
+
+/* Subtle Architectural Blueprint Background */
+.showcase-blueprint-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.blueprint-glow-plate {
+  position: absolute;
+  inset: -20%;
+  background:none;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blueprint-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbit-ring-primary {
+  width: 440px;
+  height: 440px;
+  top: -100px;
+  right: -100px;
+  border: 1px solid rgba(220, 216, 207, 0.14);
+}
+
+.orbit-ring-secondary {
+  width: 580px;
+  height: 580px;
+  bottom: -200px;
+  left: -160px;
+  border: 1px dashed rgba(220, 216, 207, 0.09);
+}
+
+.blueprint-hairline-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(220, 216, 207, 0.07);
+}
+.blueprint-hairline-h.h-top { top: 22%; }
+.blueprint-hairline-h.h-bottom { bottom: 24%; }
+
+.blueprint-hairline-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(220, 216, 207, 0.07);
+}
+.blueprint-hairline-v.v-left { left: 28%; }
+.blueprint-hairline-v.v-right { right: 20%; }
+
+.blueprint-watermark-number {
+  position: absolute;
+  right: 20px;
+  bottom: -15px;
+  font-family: var(--font-salus-display);
+  font-size: clamp(8rem, 16vw, 13rem);
+  line-height: 1;
+  color: rgba(220, 216, 207, 0.035);
+  font-style: italic;
+  pointer-events: none;
+  user-select: none;
+}
+
+.blueprint-art-holder {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: clamp(220px, 32vw, 360px);
+  height: clamp(160px, 24vw, 270px);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.practice-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Foreground Content Card */
+.showcase-card-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: salus-showcase-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.showcase-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--salus-line-light);
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.showcase-badge-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.showcase-tag-pill {
+  font-family: var(--font-salus-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--salus-ivory);
+  background: rgba(220, 216, 207, 0.1);
+  border: 1px solid rgba(220, 216, 207, 0.25);
+  padding: 4px 12px;
+}
+
+.showcase-area-code {
+  font-family: var(--font-salus-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+.showcase-index-counter {
+  font-family: var(--font-salus-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  display: flex;
+  gap: 4px;
+}
+
+.counter-current {
+  color: var(--salus-ivory);
+}
+.counter-slash {
+  opacity: 0.4;
+}
+.counter-total {
+  opacity: 0.6;
+}
+
+.showcase-title-block {
+  margin-bottom: 28px;
+}
+
+.showcase-heading {
+  font-family: var(--font-salus-display);
+  font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--salus-ivory);
+  margin: 0 0 16px 0;
+}
+
+.showcase-lead-desc {
+  font-family: var(--font-salus-body);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+  color: rgba(220, 216, 207, 0.88);
+  max-width: 500px;
+}
+
+/* Services Matrix */
+.showcase-services-block {
+  margin-top: auto;
+  margin-bottom: 32px;
+}
+
+.services-subtitle {
+  display: block;
+  font-family: var(--font-salus-body);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(220, 216, 207, 0.55);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.services-token-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.service-token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-salus-body);
+  font-size: 0.8rem;
+  color: var(--salus-ivory);
+  background: rgba(220, 216, 207, 0.07);
+  border: 1px solid rgba(220, 216, 207, 0.2);
+  padding: 6px 14px;
+  border-radius: 1px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.service-token-pill:hover {
+  background: rgba(220, 216, 207, 0.14);
+  border-color: rgba(220, 216, 207, 0.4);
+}
+
+.token-bullet {
+  width: 4px;
+  height: 4px;
+  background: var(--salus-ivory);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* Bottom Action Bar */
+.showcase-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--salus-line-light);
+  flex-wrap: wrap;
+}
+
+.showcase-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 28px;
+  background: var(--salus-ivory);
+  color: var(--salus-brown);
+  border: 1px solid var(--salus-ivory);
+  font-family: var(--font-salus-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.showcase-explore-btn:hover {
+  background: transparent;
+  color: var(--salus-ivory);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.btn-arrow-box {
+  display: inline-block;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.showcase-explore-btn:hover .btn-arrow-box {
+  transform: translate(3px, -3px);
+}
+
+.showcase-footnote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-salus-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(220, 216, 207, 0.6);
+}
+
+.footnote-bullet {
+  opacity: 0.4;
+}
+
+/* ==========================================================================
+   PART 2: ABOUT US — HUMAN STORIES, LEGAL PERSPECTIVES
+   ========================================================================== */
+
+.salus-about-atelier {
+  position: relative;
+  width: 100%;
+  padding: clamp(40px, 4vw, 64px) var(--gutter) clamp(50px, 6vw, 90px);
+  background: var(--brand-brown);
+  color: var(--brand-ivory);
+  border-bottom: 1px solid var(--salus-line-light);
+}
+
+.salus-about-atelier .about-narrative-composition {
+  --salus-brown: var(--brand-ivory);
+  --salus-line-dark: var(--salus-line-light);
+}
+
+.salus-about-atelier .about-image-canvas,
+.salus-about-atelier .photo-statement-badge {
+  background: var(--brand-brown);
+}
+
+/* ── SECTION 1: Asymmetric Layered Narrative Composition ── */
+.about-narrative-composition {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  column-gap: clamp(36px, 5.5vw, 72px);
+  row-gap: 28px;
+  align-items: center;
+}
+
+.about-headline-wrap {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* Left: Narrative Column */
+.about-text-column {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.about-expressive-title {
+  white-space: nowrap;
+  font-family: var(--font-salus-display);
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  color: var(--salus-brown);
+  margin: 0;
+}
+
+.about-expressive-title .title-em {
+  font-style: italic;
+  display: inline;
+  font-weight: 400;
+}
+
+.about-core-paragraph {
+  font-family: var(--font-salus-body);
+  font-size: clamp(1.05rem, 1.25vw, 1.22rem);
+  line-height: 1.8;
+  color: var(--salus-brown);
+  margin-bottom: 20px;
+}
+
+.about-sub-paragraph {
+  font-family: var(--font-salus-body);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--salus-brown);
+  opacity: 0.85;
+  margin-bottom: 32px;
+}
+
+/* Floating Microtext Grid */
+.about-microtext-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--salus-line-dark);
+  border-bottom: 1px solid var(--salus-line-dark);
+  margin-bottom: 32px;
+}
+
+.microtext-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cell-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.microtext-index {
+  font-family: var(--font-salus-display);
+  font-size: 0.95rem;
+  color: var(--salus-brown);
+  opacity: 0.55;
+}
+
+.microtext-bullet {
+  width: 4px;
+  height: 4px;
+  background: var(--salus-brown);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.microtext-statement {
+  font-family: var(--font-salus-display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--salus-brown);
+}
+
+.microtext-sub {
+  font-family: var(--font-salus-body);
+  font-size: 0.74rem;
+  color: var(--salus-brown);
+  opacity: 0.65;
+  letter-spacing: 0.04em;
+  padding-left: 24px;
+}
+
+.about-link-row {
+  display: flex;
+  align-items: center;
+}
+
+.about-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-salus-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--salus-brown);
+  border-bottom: 1px solid var(--salus-brown);
+  padding-bottom: 4px;
+  transition: transform 0.3s ease, gap 0.3s ease;
+}
+
+.about-text-link:hover {
+  gap: 16px;
+}
+
+.link-arrow {
+  font-size: 1.1rem;
+}
+
+/* Right: Large Interactive Meeting Image Stage */
+.about-stage-column {
+  position: relative;
+  width: 100%;
+}
+
+.about-image-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  max-height: 600px;
+  overflow: hidden;
+  background: var(--salus-brown);
+  box-shadow: 18px 24px 60px rgba(52, 33, 27, 0.16);
+  cursor: pointer;
+}
+
+.image-frame-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.about-meeting-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: grayscale(0.18) contrast(1.05);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+}
+
+.about-image-canvas:hover .about-meeting-photo {
+  transform: scale(1.07);
+  filter: grayscale(0) contrast(1.02);
+}
+
+.frame-overlay-hairline {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(220, 216, 207, 0.45);
+  pointer-events: none;
+  z-index: 2;
+  transition: inset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image-canvas:hover .frame-overlay-hairline {
+  inset: 12px;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--salus-ivory);
+  pointer-events: none;
+  z-index: 3;
+}
+.corner-tl { top: 22px; left: 22px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: 22px; right: 22px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: 22px; left: 22px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: 22px; right: 22px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* Photo Plaque Badge */
+.photo-statement-badge {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  padding: 20px 24px;
+  background: var(--salus-brown);
+  color: var(--salus-ivory);
+  box-shadow: 12px 18px 36px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+  pointer-events: none;
+  max-width: 320px;
+}
+
+.badge-eyebrow {
+  display: block;
+  font-family: var(--font-salus-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+
+.badge-title {
+  display: block;
+  font-family: var(--font-salus-display);
+  font-size: 1.45rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.badge-title em {
+  font-style: italic;
+  display: block;
+}
+
+.badge-caption {
+  display: block;
+  font-family: var(--font-salus-body);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-top: 8px;
+}
+
+/* Caption Strip Below Photo */
+.image-caption-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  font-family: var(--font-salus-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--salus-brown);
+  opacity: 0.65;
+}
+
+.caption-left {
+  display: flex;
+  gap: 12px;
+}
+
+.caption-tag {
+  font-weight: 700;
+}
+
+/* ── SECTION 2: Interactive Philosophy Section (Triad of Practice) ── */
+.about-principles-section {
+  margin-top: clamp(60px, 8vw, 100px);
+  padding-top: clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--salus-line-dark);
+}
+
+.principles-masthead {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: flex-end;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.principles-section-title {
+  font-family: var(--font-salus-display);
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--salus-brown);
+  margin: 0;
+}
+
+.masthead-note-col p {
+  font-family: var(--font-salus-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--salus-brown);
+  opacity: 0.8;
+}
+
+/* Principle Selector Tabs */
+.principles-selector-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.principle-selector-tab {
+  background: transparent;
+  border: 1px solid var(--salus-line-dark);
+  padding: 24px 22px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 170px;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.principle-selector-tab:hover {
+  background: rgba(52, 33, 27, 0.03);
+  border-color: var(--salus-brown);
+}
+
+.principle-selector-tab.is-active {
+  background: var(--salus-brown);
+  border-color: var(--salus-brown);
+  color: var(--salus-ivory);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(52, 33, 27, 0.14);
+}
+
+.tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tab-number {
+  font-family: var(--font-salus-display);
+  font-size: 1.35rem;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.principle-selector-tab.is-active .tab-number {
+  opacity: 1;
+  color: var(--salus-ivory);
+}
+
+.tab-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.tab-title {
+  font-family: var(--font-salus-display);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 12px 0 6px 0;
+}
+
+.tab-subtitle {
+  font-family: var(--font-salus-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.tab-active-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--salus-ivory);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.principle-selector-tab.is-active .tab-active-bar {
+  transform: scaleX(1);
+}
+
+/* Principle Spotlight Card */
+.principle-spotlight-card {
+  background: rgba(52, 33, 27, 0.04);
+  border: 1px solid var(--salus-line-dark);
+  padding: clamp(32px, 4.5vw, 54px);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(30px, 4vw, 60px);
+  align-items: center;
+  animation: salus-showcase-enter 0.4s ease both;
+}
+
+.spotlight-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.spotlight-vector-box {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.principle-vector-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spotlight-area-pill {
+  font-family: var(--font-salus-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--salus-brown);
+  opacity: 0.7;
+  text-align: center;
+  padding: 4px 10px;
+  border: 1px solid var(--salus-line-dark);
+}
+
+.spotlight-content-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.spotlight-quote-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.spotlight-quote-mark {
+  font-family: var(--font-salus-display);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  opacity: 0.2;
+  position: absolute;
+  top: -15px;
+  left: -20px;
+  pointer-events: none;
+}
+
+.spotlight-quote-text {
+  font-family: var(--font-salus-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  color: var(--salus-brown);
+  margin: 0;
+}
+
+.spotlight-quote-text em {
+  font-style: italic;
+  display: block;
+  opacity: 0.85;
+}
+
+.spotlight-narrative {
+  font-family: var(--font-salus-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--salus-brown);
+  margin-bottom: 24px;
+  max-width: 680px;
+}
+
+.spotlight-manifesto-list {
+  padding-top: 20px;
+  border-top: 1px solid var(--salus-line-dark);
+}
+
+.manifesto-heading {
+  display: block;
+  font-family: var(--font-salus-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--salus-brown);
+  opacity: 0.65;
+  margin-bottom: 12px;
+}
+
+.spotlight-manifesto-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.spotlight-manifesto-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-salus-body);
+  font-size: 0.88rem;
+  color: var(--salus-brown);
+  line-height: 1.5;
+}
+
+.manifesto-bullet {
+  width: 5px;
+  height: 5px;
+  background: var(--salus-brown);
+  border-radius: 50%;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* ── SECTION 3: SALUS Brand Heritage & Roman Goddess Spread ── */
+.about-heritage-spread {
+  margin-top: clamp(60px, 8vw, 100px);
+  background: var(--salus-brown);
+  color: var(--salus-ivory);
+  padding: clamp(40px, 6vw, 76px);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(52, 33, 27, 0.22);
+}
+
+.heritage-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.heritage-statue-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.statue-plaque-frame {
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+}
+
+.statue-plaque-frame .salus-artwork {
+  width: 100%;
+  max-width: 190px;
+  height: 290px;
+}
+
+.statue-base-caption {
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--font-salus-body);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statue-base-caption strong {
+  font-family: var(--font-salus-display);
+  font-size: 1.1rem;
+  color: var(--salus-ivory);
+}
+
+.statue-base-caption span {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(220, 216, 207, 0.55);
+}
+
+.heritage-narrative-col {
+  max-width: 660px;
+}
+
+.heritage-kicker {
+  display: block;
+  font-family: var(--font-salus-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(220, 216, 207, 0.65);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.heritage-title {
+  font-family: var(--font-salus-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: var(--salus-ivory);
+  margin: 0 0 20px 0;
+}
+
+.heritage-p-lead {
+  font-family: var(--font-salus-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(220, 216, 207, 0.9);
+  margin-bottom: 16px;
+}
+
+.heritage-p-lead em {
+  font-style: italic;
+  color: var(--salus-ivory);
+}
+
+.heritage-p-body {
+  font-family: var(--font-salus-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(220, 216, 207, 0.8);
+  margin-bottom: 28px;
+}
+
+.heritage-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(220, 216, 207, 0.2);
+}
+
+.heritage-point {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heritage-point strong {
+  font-family: var(--font-salus-display);
+  font-size: 1.05rem;
+  color: var(--salus-ivory);
+  letter-spacing: -0.01em;
+}
+
+.heritage-point span {
+  font-family: var(--font-salus-body);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(220, 216, 207, 0.6);
+}
+
+.heritage-vertical-label {
+  writing-mode: vertical-rl;
+  font-family: var(--font-salus-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(220, 216, 207, 0.4);
+}
+
+/* ==========================================================================
+   PART 3: PRACTICE DETAIL PAGES & NAVIGATION
+   ========================================================================== */
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-salus-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--salus-brown);
+  padding: 8px 18px;
+  background: rgba(52, 33, 27, 0.05);
+  border: 1px solid var(--salus-line-dark);
+  margin-bottom: 24px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.detail-back:hover {
+  background: var(--salus-brown);
+  color: var(--salus-ivory);
+  transform: translateX(-4px);
+}
+
+/* ==========================================================================
+   PART 4: ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+@keyframes salus-showcase-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes salus-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   PART 5: RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .gallery-main-stage {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .gallery-showcase-pane {
+    min-height: 520px;
+  }
+
+  .about-narrative-composition {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-image-canvas {
+    max-height: 480px;
+  }
+
+  .principles-masthead {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .heritage-grid {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .heritage-vertical-label {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* On touch/mobile: switch Practice showcase to touch accordion */
+  .gallery-showcase-pane {
+    display: none;
+  }
+
+  .dir-item-mobile-content {
+    display: none;
+  }
+
+  .dir-item-row.is-active .dir-item-mobile-content {
+    display: block;
+  }
+
+  .dir-item-btn {
+    padding: 18px 0;
+  }
+
+  .dir-progress-rail {
+    display: none;
+  }
+
+  .gallery-meta-bar .meta-subtitle,
+  .gallery-meta-bar .meta-coordinate {
+    display: none;
+  }
+
+
+
+  .about-microtext-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .photo-statement-badge {
+    left: 16px;
+    bottom: 16px;
+    padding: 14px 18px;
+    max-width: calc(100% - 32px);
+  }
+
+  .badge-title {
+    font-size: 1.2rem;
+  }
+
+  .principles-selector-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .principle-selector-tab {
+    min-height: auto;
+    padding: 18px 16px;
+  }
+
+  .principle-spotlight-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .spotlight-vector-box {
+    width: 140px;
+    height: 140px;
+  }
+
+  .heritage-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .statue-plaque-frame {
+    margin: 0 auto;
+  }
+
+  .heritage-points {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dir-item-btn,
+  .dir-item-arrow,
+  .dir-item-track-indicator,
+  .rail-step-dot,
+  .rail-progress-bar,
+  .gallery-showcase-pane,
+  .blueprint-glow-plate,
+  .blueprint-orbit-ring,
+  .showcase-card-body,
+  .showcase-explore-btn,
+  .btn-arrow-box,
+  .about-meeting-photo,
+  .frame-overlay-hairline,
+  .principle-selector-tab,
+  .tab-active-bar,
+  .principle-spotlight-card,
+  .detail-back {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

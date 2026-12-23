@@ -1,0 +1,93 @@
+.preview {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  padding: clamp(80px, 7vw, 112px) var(--gutter) clamp(60px, 7vw, 112px);
+  background: var(--brand-ivory);
+  color: var(--brand-brown);
+}
+
+.kicker { margin-bottom: 26px; opacity: .68; }
+.preview h2 { font-size: clamp(44px, 4.7vw, 72px); margin-bottom: 32px; }
+.previewCopy p { max-width: 600px; font-size: 1rem; line-height: 1.85; }
+.previewCopy .intro { font-size: clamp(17px, 1.35vw, 20px); margin-bottom: 20px; }
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 50px;
+  margin-top: 34px;
+  padding: 13px 26px;
+  border: 1px solid var(--brand-brown);
+  border-radius: 999px;
+  font-size: .85rem;
+  transition: background .25s, color .25s;
+}
+.readMore span { transition: transform .25s; }
+.readMore:hover { background: var(--brand-brown); color: var(--brand-ivory); }
+.imageFrame { overflow: hidden; aspect-ratio: 1; background: rgb(52 33 27 / .05); }
+.imageFrame img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s ease; }
+
+.banner {
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+  background: var(--brand-brown);
+  color: var(--brand-ivory);
+  text-align: center;
+}
+.banner h1 { font-size: clamp(48px, 6vw, 92px); }
+.banner .kicker { margin-bottom: 24px; }
+.profileLayout {
+  padding: clamp(56px, 7vw, 104px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(240px, .82fr) minmax(0, 1.6fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+.values {
+  padding: clamp(26px, 3vw, 44px);
+  background: var(--brand-ivory);
+  border: 1px solid var(--brand-line);
+}
+.values h2 { font-size: clamp(32px, 3vw, 46px); line-height: 1.1; margin-bottom: 32px; }
+.values ol { list-style: none; padding: 0; margin: 0; }
+.values li { padding: 22px 0; border-top: 1px solid var(--brand-line); }
+.valueHeading { display: flex; gap: 16px; align-items: baseline; margin-bottom: 10px; }
+.valueHeading > span { font-family: var(--font-display); font-size: 23px; opacity: .55; }
+.valueHeading h3 { font-family: var(--font-display); font-size: 24px; }
+.values p { font-size: .87rem; opacity: .78; }
+.profileContent { min-width: 0; }
+.profileContent > section { margin-bottom: 44px; }
+.profileContent h2 { font-size: clamp(32px, 3.2vw, 48px); margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--brand-line); }
+.profileContent p { font-size: 1.03rem; line-height: 1.9; }
+.profileContent p + p { margin-top: 18px; }
+.principle { padding: 28px 0; border-bottom: 1px solid var(--brand-line); }
+.principle h3 { font-family: var(--font-display); font-size: 30px; margin-bottom: 10px; }
+.principle .subtitle { font-size: .9rem; opacity: .7; }
+.principle blockquote { margin: 24px 0; font-family: var(--font-display); font-size: 25px; line-height: 1.4; }
+.principle blockquote em { display: block; }
+.focusArea { display: block; font-size: .65rem; letter-spacing: .1em; margin: 24px 0 12px; }
+.principle ul { list-style: none; padding: 0; margin: 0; }
+.principle li { padding: 12px 0; border-top: 1px solid var(--brand-line); font-size: .92rem; line-height: 1.7; }
+.heritage { padding: 0 var(--gutter) clamp(56px, 7vw, 104px); }
+.heritage > section { margin-top: 0; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .imageFrame:hover img { transform: scale(1.035); }
+  .readMore:hover span { transform: translate(2px, -2px); }
+}
+@media (max-width: 1050px) {
+  .preview { gap: 32px; }
+  .profileLayout { grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr); gap: 30px; }
+}
+@media (max-width: 760px) {
+  .preview, .profileLayout { grid-template-columns: 1fr; gap: 36px; }
+  .preview h2 { font-size: clamp(38px, 9vw, 56px); }
+  .kicker { margin-bottom: 20px; }
+  .banner h1 { font-size: clamp(40px, 10vw, 64px); }
+  .profileContent > section { margin-bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .readMore, .readMore span, .imageFrame img { transition: none; }
+}

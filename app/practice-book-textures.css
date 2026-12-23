@@ -1,0 +1,61 @@
+/* Face artwork only; missing artwork leaves plain branded material. */
+.book-image-face{position:absolute;inset:0;display:block;z-index:4;background:inherit;pointer-events:none;border-radius:inherit}
+.book-image-face img{object-fit:contain;object-position:center}
+.book-image-face--spine img{object-fit:cover}
+.spine-volume>.book-image-face{background-color:inherit;backface-visibility:hidden}
+.fallback-cover-hinge{position:absolute;left:100%;top:0;height:100%;aspect-ratio:.67;background:inherit;transform:rotateY(90deg);transform-origin:left center;transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.fallback-cover-hinge.is-open{transform:rotateY(58deg);transition-duration:.45s}
+.fallback-book-cover{position:absolute;inset:0;display:block;background:inherit;border:1px solid currentColor;border-radius:1px;backface-visibility:hidden;box-shadow:2px 0 0 #34211B80}
+.fallback-book-cover>.book-image-face{background-color:inherit}
+.spine-volume{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.spine-volume.has-cover-preview.is-selected{transform:translateX(var(--book-preview-x,0px)) translateY(var(--book-preview-y,0px)) rotateY(-90deg) scale(var(--book-preview-scale,1));transform-origin:left center;z-index:6;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.reading-room[data-book-phase=presenting] .dimensional-volumes,.reading-room[data-book-phase=preview] .dimensional-volumes,.reading-room[data-book-phase=opening] .dimensional-volumes,.reading-room[data-book-phase=details] .dimensional-volumes,.reading-room[data-book-phase=closing] .dimensional-volumes,.reading-room[data-book-phase=returning] .dimensional-volumes{position:relative;z-index:4}
+.reading-dialog[data-closing=true]{animation:none;opacity:0;transform:translateY(8px);transition:opacity .12s,transform .12s}
+@media(prefers-reduced-motion:reduce){.fallback-cover-hinge,.spine-volume.has-cover-preview.is-selected{transition:none}}
+
+/* Practice-only composition: no artifact columns or decorative gavel. */
+#practice-library .reading-room-display{grid-template-columns:minmax(0,1fr)!important}
+#practice-library .reading-room-display::after{display:none!important;content:none!important}
+#practice-library .library-shelf-stage{grid-column:1!important;min-width:0;width:100%}
+#practice-library .collection-topline{grid-column:1!important}
+#practice-library .bookshelf{width:100%;max-width:100%}
+@media(max-width:700px){#practice-library .shelf-editions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#practice-library .shelf-editions button{min-width:0;font-size:11px}}
+
+/* The selected volume opens directly into its on-page document reader. */
+.reading-dialog--pdf{width:min(1200px,calc(100% - 32px));height:92dvh;max-height:92dvh;overflow:hidden}
+.reading-dialog--pdf[open]{display:flex;flex-direction:column}
+.reading-dialog--pdf .reading-toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:0 0 auto;padding-block:14px}
+.reading-dialog--pdf .close-reading{justify-self:start;width:max-content;min-width:0;padding:0 0 4px;border:0;border-bottom:1px solid currentColor;white-space:nowrap}
+.reading-dialog--pdf .reading-toolbar>.eyebrow{text-align:right}
+.reading-toolbar-logo{width:118px;height:auto;aspect-ratio:529.35 / 194.81;object-fit:contain}
+.practice-pdf-reader{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;background:#525659;color:#fff}
+.practice-pdf-toolbar{display:grid;grid-template-columns:minmax(120px,1fr) auto;align-items:center;gap:20px;min-height:48px;padding:7px 18px;background:#323639;box-shadow:0 1px 3px #0008;z-index:2}
+.practice-pdf-toolbar>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:500}
+.practice-pdf-controls{display:flex;align-items:center;gap:8px;font-size:.72rem;white-space:nowrap}
+.practice-pdf-controls button{width:32px;height:32px;padding:0;border:0;border-radius:2px;background:transparent;color:#fff;font-size:1rem}
+.practice-pdf-controls button:hover:not(:disabled),.practice-pdf-controls button:focus-visible{background:#ffffff1c}
+.practice-pdf-controls button:disabled{opacity:.35;cursor:default}
+.practice-pdf-controls i{width:1px;height:24px;margin:0 3px;background:#ffffff35}
+.practice-pdf-controls b{font-weight:600}
+.practice-pdf-viewport{position:relative;display:flex;flex:1 1 auto;min-height:0;overflow:hidden}
+.practice-pdf-pages{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;padding:22px 16px;scrollbar-gutter:stable;perspective:2200px}
+.practice-pdf-book{position:relative;width:100%;min-height:100%;transform-style:preserve-3d}
+.practice-pdf-layer{display:flex;justify-content:center;width:100%;transform-style:preserve-3d;backface-visibility:hidden}
+.practice-pdf-layer.is-current{position:relative;z-index:2}
+.practice-pdf-layer.is-adjacent{position:absolute;inset:0;z-index:0;visibility:hidden;pointer-events:none}
+.practice-pdf-layer.is-turn-target{z-index:1;visibility:visible}
+.practice-pdf-page{display:flex;justify-content:center;width:max-content;min-width:100%;max-width:none}
+.practice-pdf-page canvas{display:block;flex:0 0 auto;background:#fff;box-shadow:0 2px 9px #0008}
+.practice-pdf-layer.is-turning-forward{transform-origin:left center;animation:salus-page-forward .62s cubic-bezier(.45,.05,.25,1) both}
+.practice-pdf-layer.is-turning-backward{transform-origin:right center;animation:salus-page-backward .62s cubic-bezier(.45,.05,.25,1) both}
+.practice-pdf-layer:is(.is-turning-forward,.is-turning-backward)::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:salus-page-shadow .62s ease-in-out both}
+@keyframes salus-page-forward{0%{transform:rotateY(0deg) skewY(0);filter:drop-shadow(0 2px 5px #0004)}45%{transform:rotateY(-78deg) skewY(.7deg);filter:drop-shadow(18px 8px 14px #0007)}100%{transform:rotateY(-178deg) skewY(0);filter:drop-shadow(2px 1px 2px #0002)}}
+@keyframes salus-page-backward{0%{transform:rotateY(0deg) skewY(0);filter:drop-shadow(0 2px 5px #0004)}45%{transform:rotateY(78deg) skewY(-.7deg);filter:drop-shadow(-18px 8px 14px #0007)}100%{transform:rotateY(178deg) skewY(0);filter:drop-shadow(-2px 1px 2px #0002)}}
+@keyframes salus-page-shadow{0%,100%{opacity:0}45%{opacity:1;background:linear-gradient(90deg,transparent 42%,#34211b24 70%,#34211b55 100%)}}
+.practice-page-arrow{position:absolute;top:50%;z-index:4;width:132px;min-height:58px;padding:10px 12px;border:1px solid #dcd8cf38;border-radius:2px;background:#34211bd9;color:#dcd8cf;font-family:var(--font-functional);font-size:.72rem;line-height:1.25;white-space:nowrap;transform:translateY(-50%);box-shadow:0 5px 18px #0003;transition:background .2s,transform .2s,opacity .2s}
+.practice-page-arrow--previous{left:12px}.practice-page-arrow--next{right:12px}
+.practice-page-arrow:hover:not(:disabled),.practice-page-arrow:focus-visible{background:#34211b;transform:translateY(-50%) scale(1.04)}
+.practice-page-arrow:disabled{opacity:.22;cursor:default}
+.practice-pdf-status{padding:40px;text-align:center;color:#fff;font-size:.82rem}
+@media(max-width:700px){.reading-dialog--pdf{width:100%;height:100dvh;max-height:100dvh}.reading-dialog--pdf .reading-toolbar{grid-template-columns:1fr auto;padding:12px 14px}.reading-dialog--pdf .reading-toolbar>.eyebrow{display:none}.reading-dialog--pdf .close-reading{font-size:.64rem}.reading-toolbar-logo{width:96px}.practice-pdf-toolbar{grid-template-columns:1fr;padding:8px 10px;gap:5px}.practice-pdf-toolbar>strong{text-align:center}.practice-pdf-controls{justify-content:center;gap:4px}.practice-pdf-pages{padding:12px 4px}.practice-page-arrow{width:112px;min-height:46px;padding:8px 7px;font-size:.62rem}.practice-page-arrow--previous{left:5px}.practice-page-arrow--next{right:5px}}
+@media(prefers-reduced-motion:reduce){.practice-pdf-layer.is-turning-forward,.practice-pdf-layer.is-turning-backward{animation:none;visibility:hidden}.practice-pdf-layer:is(.is-turning-forward,.is-turning-backward)::after{animation:none}}

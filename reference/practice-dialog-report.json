@@ -1,0 +1,245 @@
+{
+  "report": [
+    {
+      "width": 1440,
+      "book": "Indian Penal Code (IPC)",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 305,
+        "y": 258.421875,
+        "width": 830,
+        "height": 383.15625,
+        "top": 258.421875,
+        "right": 1135,
+        "bottom": 641.578125,
+        "left": 305
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "258.422px 305px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "830px",
+        "height": "383.156px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaIndian Penal Code (IPC)Legal advice and representation concerning criminal offences and proceedings under the Indian Penal Code.Explore Practice ↗"
+    },
+    {
+      "width": 1440,
+      "book": "Securities and Exchange Board of India (SEBI)",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 305,
+        "y": 223.734375,
+        "width": 830,
+        "height": 452.515625,
+        "top": 223.734375,
+        "right": 1135,
+        "bottom": 676.25,
+        "left": 305
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "223.734px 305px 223.75px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "830px",
+        "height": "452.516px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaSecurities and Exchange Board of India (SEBI)Guidance on securities regulation, regulatory compliance, and matters involving the Securities and Exchange Board of India.Explore Practice ↗"
+    },
+    {
+      "width": 1440,
+      "book": "Constitution of India",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 305,
+        "y": 258.421875,
+        "width": 830,
+        "height": 383.15625,
+        "top": 258.421875,
+        "right": 1135,
+        "bottom": 641.578125,
+        "left": 305
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "258.422px 305px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "830px",
+        "height": "383.156px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaConstitution of IndiaAdvice and representation concerning constitutional rights, writ petitions, and public law matters.Explore Practice ↗"
+    },
+    {
+      "width": 390,
+      "book": "Indian Penal Code (IPC)",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 19,
+        "y": 227.734375,
+        "width": 352,
+        "height": 444.515625,
+        "top": 227.734375,
+        "right": 371,
+        "bottom": 672.25,
+        "left": 19
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "227.734px 19px 227.75px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "352px",
+        "height": "444.516px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaIndian Penal Code (IPC)Legal advice and representation concerning criminal offences and proceedings under the Indian Penal Code.Explore Practice ↗"
+    },
+    {
+      "width": 390,
+      "book": "Securities and Exchange Board of India (SEBI)",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 19,
+        "y": 205.8125,
+        "width": 352,
+        "height": 488.375,
+        "top": 205.8125,
+        "right": 371,
+        "bottom": 694.1875,
+        "left": 19
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "205.812px 19px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "352px",
+        "height": "488.375px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaSecurities and Exchange Board of India (SEBI)Guidance on securities regulation, regulatory compliance, and matters involving the Securities and Exchange Board of India.Explore Practice ↗"
+    },
+    {
+      "width": 390,
+      "book": "Constitution of India",
+      "open": true,
+      "modal": true,
+      "rect": {
+        "x": 19,
+        "y": 243.84375,
+        "width": 352,
+        "height": 412.3125,
+        "top": 243.84375,
+        "right": 371,
+        "bottom": 656.15625,
+        "left": 19
+      },
+      "styles": {
+        "position": "fixed",
+        "inset": "0px",
+        "margin": "243.844px 19px",
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "width": "352px",
+        "height": "412.312px",
+        "maxHeight": "792px",
+        "backgroundColor": "rgb(220, 216, 207)",
+        "color": "rgb(52, 33, 27)",
+        "overflow": "auto",
+        "animation": "0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both reading-open"
+      },
+      "text": "← Back to Practice AreasSALUS LAW / Practice AreasPractice AreaConstitution of IndiaAdvice and representation concerning constitutional rights, writ petitions, and public law matters.Explore Practice ↗"
+    }
+  ],
+  "errors": [],
+  "resourceErrors": [
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/__next.practice-areas.__PAGE__.txt?_rsc=sdleZsai9ydwjWwF"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/sectors-and-industries/__next.sectors-and-industries.__PAGE__.txt?_rsc=flr6gUyzEOGdP_rS"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/about/__next.about.__PAGE__.txt?_rsc=Pby-swqYThugbYiq"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/contact/__next.contact.__PAGE__.txt?_rsc=IvFdIrx_pRF4imj0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/indian-penal-code/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/securities-and-exchange-board-of-india/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/securities-and-exchange-board-of-india/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/constitution-of-india/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/indian-penal-code/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:3100/practice-areas/securities-and-exchange-board-of-india/__next.practice-areas.$d$slug.__PAGE__.txt?_rsc=8Yqe2kcIvsG_WPy0"
+    }
+  ]
+}

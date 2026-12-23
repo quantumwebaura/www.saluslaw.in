@@ -1,0 +1,157 @@
+:global(#practice-library).walnutBackground:global(.reading-room) {
+  --shelf-scene-height: calc(100vw * 833 / 1888);
+  position: relative;
+  min-height: var(--shelf-scene-height);
+  padding: 0 0 22px;
+  background: var(--brand-brown) url('/images/practice-bookshelf.jpeg') center top / 100% auto no-repeat;
+  color: var(--brand-ivory);
+  --brand-line: rgb(220 216 207 / .24);
+  --text-body: var(--brand-ivory);
+  --text-heading: var(--brand-ivory);
+}
+
+:global(#practice-library).walnutBackground :global(.reading-room-heading) {
+  position: absolute;
+  inset: calc(var(--shelf-scene-height) * .065) 10% auto;
+  padding: 0;
+  --text-heading: var(--brand-ivory);
+  --text-body: var(--brand-ivory);
+  z-index: 2;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 32px);
+  margin: 0;
+  text-align: center;
+  color: inherit;
+}
+:global(#practice-library).walnutBackground :global(.reading-room-heading) :is(h1, h2) {
+  color: inherit;
+  font-size: clamp(42px, 4.8vw, 90px);
+}
+:global(#practice-library).walnutBackground :global(.practice-heading-copy) {
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 34px);
+}
+:global(#practice-library).walnutBackground :global(.practice-heading-copy) p {
+  font-family: inherit;
+  font-size: clamp(14px, 1.1vw, 21px);
+}
+:global(#practice-library).walnutBackground :global(.practice-heading-copy) > span {
+  font-size: clamp(11px, .85vw, 16px);
+  max-width: none;
+}
+:global(#practice-library).walnutBackground :global(.reading-room-display) {
+  display: block;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  height: var(--shelf-scene-height);
+  --brand-line: rgb(220 216 207 / .24);
+  --text-body: var(--brand-ivory);
+  --text-heading: var(--brand-ivory);
+  color: inherit;
+}
+:global(#practice-library).walnutBackground :global(.collection-topline) {
+  position: absolute;
+  top: 36%;
+  left: 7%;
+  right: 7%;
+  padding-top: 12px;
+  margin: 0;
+}
+:global(#practice-library).walnutBackground :global(.library-shelf-stage) {
+  position: absolute;
+  /* The image's shelf contact line is at 83.8% of its original height. */
+  top: 35%;
+  left: 22%;
+  width: 57%;
+  height: 54.22%;
+}
+:global(#practice-library).walnutBackground :global(.bookshelf),
+:global(#practice-library).walnutBackground :global(.dimensional-shelf) {
+  height: 100% !important;
+  overflow: visible;
+}
+:global(#practice-library).walnutBackground :global(.shelf-editions) {
+  position: absolute;
+  top: 102%;
+  left: -23%;
+  width: 146%;
+  padding: 0;
+}
+/* The canvas receives focus on selection and return. A viewport-sized outline
+   looks like a clipping frame across the books; mark its instruction instead. */
+:global(#practice-library).walnutBackground :global(.bookshelf-stage:focus-visible) {
+  outline: none;
+}
+:global(#practice-library).walnutBackground:has(:global(.bookshelf-stage:focus-visible)) :global(.collection-topline > span) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+:global(#practice-library).walnutBackground :global(.reading-room-footnote) {
+  margin: 0 7%;
+  padding-top: 14px;
+}
+:global(#practice-library).walnutBackground :global(.dimensional-shelf) {
+  padding: 0 0 10%;
+}
+:global(#practice-library).walnutBackground :global(.dimensional-volumes) {
+  padding: 0;
+  gap: 6px;
+}
+:global(#practice-library).walnutBackground :global(.spine-volume) {
+  min-width: 0;
+  height: calc(var(--shelf-scene-height) * .39);
+  box-shadow: inset 6px 0 8px #34211b50, 2px 3px 5px #0008;
+}
+@media (max-width: 1000px) {
+  :global(#practice-library).walnutBackground:global(.reading-room) {
+    --shelf-scene-height: 560px;
+    padding-bottom: 24px;
+    background-size: auto var(--shelf-scene-height);
+  }
+  :global(#practice-library).walnutBackground :global(.library-shelf-stage) {
+    left: 8%;
+    width: 84%;
+  }
+  :global(#practice-library).walnutBackground :global(.shelf-editions) {
+    left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  :global(#practice-library).walnutBackground:global(.reading-room) {
+    --shelf-scene-height: 460px;
+    padding-bottom: 24px;
+  }
+  :global(#practice-library).walnutBackground :global(.reading-room-heading) {
+    inset: 30px 5% auto;
+    gap: 20px;
+  }
+  :global(#practice-library).walnutBackground :global(.library-shelf-stage) {
+    top: 39%;
+    height: 49.78%;
+    left: 2%;
+    width: 96%;
+  }
+  :global(#practice-library).walnutBackground :global(.collection-topline) {
+    top: 36%;
+    left: 5%;
+    right: 5%;
+    padding-top: 8px;
+  }
+  :global(#practice-library).walnutBackground :global(.shelf-editions) {
+    top: 112%;
+    gap: 4px 12px;
+    padding: 0 12px;
+  }
+  :global(#practice-library).walnutBackground :global(.reading-room-footnote) {
+    margin-top: 44px;
+  }
+  :global(#practice-library).walnutBackground :global(.spine-volume) {
+    height: 150px;
+    flex-basis: 30px;
+  }
+}

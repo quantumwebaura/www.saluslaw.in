@@ -1,0 +1,94 @@
+MeaningOfSalus.module.css
+.meaning {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(28px, 4vw, 56px);
+  background: #34211b;
+  color: #dcd8cf;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: center;
+}
+
+.meaning :global(.heritage-narrative-col) { max-width: none; min-width: 0; position: relative; z-index: 1; }
+.meaning :global(.heritage-title) { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.06; max-width: 9em; margin-bottom: 26px; }
+.meaning :global(.heritage-p-lead) { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.75; }
+.meaning :global(.heritage-p-body) { font-size: 14px; line-height: 1.85; max-width: 57ch; }
+.meaning :global(.heritage-points) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.meaning :global(.heritage-point strong) { font-size: 17px; }
+.meaning :global(.heritage-point span) { font-size: 12px; line-height: 1.65; }
+
+.stage {
+  position: relative;
+  min-width: 0;
+  height: clamp(420px, 41vw, 580px);
+  perspective: 1100px;
+  isolation: isolate;
+}
+
+.geometry {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0);
+  pointer-events: none;
+  stroke: #dcd8cf;
+  stroke-width: .7;
+}
+.arcs { opacity: .18; }
+.lines { opacity: .12; }
+
+.sculpture {
+  position: absolute;
+  inset: 0 0 24px;
+  overflow: hidden;
+  mix-blend-mode: lighten;
+  mask-image:none;
+  transform-origin: 50% 65%;
+  pointer-events: none;
+}
+
+.sculpture img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  user-select: none;
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: rgb(220 216 207 / .5);
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+  .meaning :global(.heritage-points) { grid-template-columns: 1fr; gap: 13px; padding-top: 18px; }
+  .meaning :global(.heritage-point) { gap: 2px; }
+  .stage { height: 470px; }
+}
+
+@media (max-width: 640px) {
+  .meaning { padding: 32px 24px 24px; }
+  .layout { grid-template-columns: 1fr; gap: 20px; }
+  .meaning :global(.heritage-title) { font-size: clamp(36px, 9vw, 48px); }
+  .meaning :global(.heritage-p-body) { margin-bottom: 22px; }
+  .stage { height: 420px; width: 100%; max-width: 360px; justify-self: center; }
+  .geometry { inset: 0; width: 100%; height: 100%; }
+  .arcs circle:last-child, .lines path:first-child { display: none; }
+}

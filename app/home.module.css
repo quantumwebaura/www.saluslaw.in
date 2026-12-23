@@ -1,0 +1,6 @@
+.divider {
+  height: 0;
+  margin: clamp(32px, 4vw, 64px) var(--gutter);
+  border: 0;
+  border-top: 1px solid var(--brand-brown);
+}

@@ -1,0 +1,52 @@
+.dialog {
+  width: min(1120px, calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width: none;
+  height: 680px;
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgb(52 33 27 / 20%);
+  border-radius: 6px;
+  background: #dcd8cf;
+  color: #34211b;
+  box-shadow: 0 20px 70px rgb(30 30 30 / 22%);
+  font-family: var(--font-functional);
+  overflow: clip;
+}
+.dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: enter 220ms ease-out both; }
+.dialog::backdrop { background: rgb(30 30 30 / 58%); animation: fade 220ms ease-out both; }
+.header { padding: 24px clamp(32px, 4vw, 48px) 20px; border-bottom: 1px solid rgb(52 33 27 / 20%); }
+.logo { width: 75px; height: auto; aspect-ratio: 565.27 / 499.63; object-fit: contain; margin-bottom: 18px; }
+.header h2 { font-family: var(--font-functional); font-size: clamp(28px, 5vw, 38px); letter-spacing: -.025em; }
+.contentFrame { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; padding-block: 10px; }
+.content { padding: 16px clamp(32px, 4vw, 48px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; min-height: 0; font-size: 16px; line-height: 1.65; }
+.content > p, .content > ol { max-width: 100ch; margin-inline: auto; }
+.content p { color: #34211b; line-height: inherit; margin: 0 0 18px; }
+.content p:last-child { margin-bottom: 0; }
+.content ol { padding-left: 24px; margin: 0 0 20px; }
+.content li { margin-bottom: 12px; padding-left: 4px; }
+.content:focus-visible { outline: none; }
+.contentFrame:has(.content:focus-visible) { outline: 2px solid #34211b; outline-offset: -5px; }
+.actions { display: flex; gap: 12px; padding: 20px clamp(32px, 4vw, 48px); border-top: 1px solid rgb(52 33 27 / 20%); }
+.actions button { min-height: 46px; padding: 10px 28px; border: 1px solid #34211b; border-radius: 2px; background: #34211b; color: #dcd8cf; font: inherit; font-weight: 600; }
+.actions .secondary { background: transparent; color: #34211b; }
+.actions button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.dialog[data-closing] { animation: fade 180ms ease-in reverse both; }
+.dialog[data-closing]::backdrop { animation: fade 180ms ease-in reverse both; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  .header { padding: 18px 20px 16px; }
+  .logo { width: 58px; margin-bottom: 12px; }
+  .content { padding: 10px 20px; }
+  .actions { padding: 16px 20px; }
+  .actions button { flex: 1; padding-inline: 14px; }
+}
+@media (max-height: 500px) {
+  .header { display: flex; align-items: center; gap: 18px; padding-block: 12px; }
+  .logo { width: 42px; margin: 0; }
+  .actions { padding-block: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open], .dialog::backdrop, .dialog[data-closing], .dialog[data-closing]::backdrop { animation: none; }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sector-001",
+    "slug": "individuals",
+    "title": "Individuals",
+    "description": "Clear legal representation, advice, and practical guidance for individuals navigating legal matters."
+  },
+  {
+    "id": "sector-002",
+    "slug": "businesses",
+    "title": "Businesses",
+    "description": "Professional legal advice, representation, and consultancy for businesses."
+  },
+  {
+    "id": "sector-003",
+    "slug": "startups",
+    "title": "Startups",
+    "description": "Approachable legal guidance and consultancy for startups seeking clarity on legal matters."
+  }
+]

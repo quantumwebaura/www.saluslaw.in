@@ -1,0 +1,33 @@
+{
+  "name": "aurelia-legal-concept",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "serve out --no-clipboard",
+    "lint": "eslint app components",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^14.8.0",
+    "gsap": "3.13.0",
+    "next": "^16.3.6",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "serve": "^14.2.6",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.13",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.10",
+    "@types/three": "^0.186.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.3",
+    "pdfjs-dist": "^6.4.299",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,3 @@
+import {createCanvas,loadImage} from '@napi-rs/canvas';import fs from 'node:fs';
+const c=createCanvas(1440,1350),x=c.getContext('2d');for(let i=1;i<=15;i++){const im=await loadImage(`reference/brand-${i}.png`);x.drawImage(im,((i-1)%3)*480,Math.floor((i-1)/3)*270,480,270)}fs.writeFileSync('reference/contact-sheet.png',c.toBuffer('image/png'));
+const im=await loadImage('reference/brand-6.png');fs.mkdirSync('public/brand',{recursive:true});for(const [name,left,top,w,h] of [['primary',115,200,615,550],['wordmark',1220,205,590,240],['symbol',1290,510,300,280]]){const c=createCanvas(w,h);c.getContext('2d').drawImage(im,left,top,w,h,0,0,w,h);fs.writeFileSync(`public/brand/${name}.png`,c.toBuffer('image/png'))}

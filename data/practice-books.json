@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "Bharatiya Nagarik Suraksha Sanhita (BNSS)",
+    "actNumber": "Act No. 46 of 2023",
+    "practiceArea": "Criminal Procedure",
+    "slug": "bharatiya-nagarik-suraksha-sanhita",
+    "spineImage": "/images/practice-books/bnss-spine.png",
+    "coverImage": "/images/practice-books/bnss-cover.png",
+    "pdfUrl": "/practice_area_pdf/BNSS-2023.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Bharatiya Nyaya Sanhita (BNS)",
+    "actNumber": "Act No. 45 of 2023",
+    "practiceArea": "Criminal Law",
+    "slug": "bharatiya-nyaya-sanhita",
+    "spineImage": "/images/practice-books/bns-spine.png",
+    "coverImage": "/images/practice-books/bns-cover.jpeg",
+    "pdfUrl": "/practice_area_pdf/BNS-2023.pdf"
+  },
+  {
+    "id": 3,
+    "title": "Indian Penal Code (IPC)",
+    "actNumber": "Act No. 45 of 1860",
+    "practiceArea": "Criminal Law",
+    "slug": "indian-penal-code",
+    "spineImage": "/images/practice-books/ipc-spine.png",
+    "coverImage": "/images/practice-books/ipc-cover.png",
+    "pdfUrl": "/practice_area_pdf/IPC.pdf"
+  },
+
+  {
+    "id": 4,
+    "title": "Bharatiya Sakshya Adhiniyam (BSA)",
+    "actNumber": "Act No. 47 of 2023",
+    "practiceArea": "Law of Evidence",
+    "slug": "bharatiya-sakshya-adhiniyam",
+    "spineImage": "/images/practice-books/bsa-spine.png",
+    "coverImage": "/images/practice-books/bsa-cover.png",
+    "pdfUrl": "/practice_area_pdf/BSA-2023.pdf"
+  },
+
+  {
+    "id": 5,
+    "title": "Code of Criminal Procedure (CrPC)",
+    "actNumber": "Act No. 2 of 1974",
+    "practiceArea": "Criminal Procedure",
+    "slug": "code-of-criminal-procedure",
+    "spineImage": "/images/practice-books/crpc-spine.png",
+    "coverImage": "/images/practice-books/crpc-cover.png",
+    "pdfUrl": "/practice_area_pdf/Code-of-Criminal-Procedure.pdf"
+  },
+
+  {
+    "id": 6,
+    "title": "Code of Civil Procedure (CPC)",
+    "actNumber": "Act No. 5 of 1908",
+    "practiceArea": "Civil Litigation",
+    "slug": "code-of-civil-procedure",
+    "spineImage": "/images/practice-books/cpc-spine.png",
+    "coverImage": "/images/practice-books/cpc-cover.png",
+    "pdfUrl": "/practice_area_pdf/Code-of-Civil-Procedure.pdf"
+  },
+
+  {
+    "id": 7,
+    "title": "Company Law – Volume I",
+    "actNumber": "Act No. 18 of 2013",
+    "practiceArea": "Company Law",
+    "slug": "company-law-volume-one",
+    "spineImage": "/images/practice-books/c1-spine.png",
+    "coverImage": "/images/practice-books/c1-cover.png",
+    "pdfUrl": "/practice_area_pdf/Company-Act.pdf"
+  },
+
+  {
+    "id": 8,
+    "title": "Company Law – Volume II",
+    "actNumber": "Act No. 18 of 2013",
+    "practiceArea": "Company Law",
+    "slug": "company-law-volume-two",
+    "spineImage": "/images/practice-books/c2-spine.png",
+    "coverImage": "/images/practice-books/c2-cover.png",
+    "pdfUrl": "/practice_area_pdf/Competition-Act.pdf"
+  },
+
+  {
+    "id": 9,
+    "title": "Criminal Law and Justice",
+    "actNumber": "Act No. 25 of 1955",
+    "practiceArea": "Family Law",
+    "slug": "criminal-law-and-justice",
+    "spineImage": "/images/practice-books/marriage-spine.png",
+    "coverImage": "/images/practice-books/marriage-cover.png",
+    "pdfUrl": "/practice_area_pdf/The-Hindu-Marriage-Act.pdf"
+  },
+
+  {
+    "id": 10,
+    "title": "Criminal Litigation and Defence",
+    "actNumber": "Act No. 78 of 1956",
+    "practiceArea": "Family Law",
+    "slug": "criminal-litigation-and-defence",
+    "spineImage": "/images/practice-books/Hindu-Adoptions-spine.png",
+    "coverImage": "/images/practice-books/Hindu-Adoptions-cover.png",
+    "pdfUrl": "/practice_area_pdf/Hindu_Adoptions_and_Maintenance_Act.pdf"
+  },
+
+  {
+    "id": 11,
+    "title": "Criminal Litigation and Defence",
+    "actNumber": "Act No. 32 of 1956",
+    "practiceArea": "Family Law",
+    "slug": "criminal-litigation-and-defence",
+    "spineImage": "/images/practice-books/Hindu-Guardianship-spine.png",
+    "coverImage": "/images/practice-books/Hindu-Guardianship-cover.png",
+    "pdfUrl": "/practice_area_pdf/Hindu_Minority_and_Guardianship_Act.pdf"
+  },
+  
+  {
+    "id": 12,
+    "title": "Criminal Litigation and Defence",
+    "actNumber": "Act No. 1 of 1872",
+    "practiceArea": "Law of Evidence",
+    "slug": "criminal-litigation-and-defence",
+    "spineImage": "/images/practice-books/Evidence-spine.png",
+    "coverImage": "/images/practice-books/Evidence-cover.png",
+    "pdfUrl": "/practice_area_pdf/Indian_Evidence_Act.pdf"
+  },
+  
+  {
+    "id": 13,
+    "title": "Constitution of India",
+    "actNumber": "Constitution of India, 1950",
+    "practiceArea": "Constitutional Law",
+    "slug": "constitution-of-india",
+    "spineImage": "/images/practice-books/constitute-spine.png",
+    "coverImage": "/images/practice-books/constitute-cover.png",
+    "pdfUrl": "/practice_area_pdf/Constitution-of-India.pdf"
+  }
+]

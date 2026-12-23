@@ -1,0 +1,20 @@
+{
+  "source": "C:/Users/pc/Downloads/Elegant SALUS LAW Monogram Logo.png",
+  "output": "public/brand/salus-horizontal-complete.png",
+  "sourceSize": [
+    1981,
+    793
+  ],
+  "crop": [
+    303,
+    207,
+    1707,
+    608
+  ],
+  "outputSize": [
+    1404,
+    401
+  ],
+  "preservedSolidPixels": 85960,
+  "alteredSolidPixels": 0
+}

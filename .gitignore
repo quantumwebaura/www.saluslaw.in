@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/.next/
+/out/
+
+# Testing and temporary files
+/.playwright-mcp/
+/artifacts/
+/tmp/
+/playwright-report/
+/test-results/
+*.log
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Deployment
+/.vercel/
+
+# Ignore all ZIP archives
+*.zip

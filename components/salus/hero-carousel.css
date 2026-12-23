@@ -1,0 +1,85 @@
+/* One supplied image is shared by both hero slides. */
+/* The banner starts below the in-flow header despite the legacy route offset. */
+.salus-experience:has(.salus-hero-carousel){padding-top:var(--site-header-height)}
+.salus-hero-scene.salus-hero-carousel{background-image:url("/cinematic/hero-sepia-temple.png");background-size:cover;background-position:right center;height:clamp(520px,75vh,760px);min-height:0;padding:28px var(--gutter) 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:clamp(14px,1.8vh,20px)}
+.salus-hero-carousel .salus-hero-kicker{grid-row:1;grid-column:1}
+.salus-hero-carousel .salus-hero-headline{grid-row:2;grid-column:1;margin:0;align-self:center;min-width:0;max-width:66%}
+.salus-hero-carousel .salus-hero-headline :is(h1,h2){font-family:var(--font-display);font-size:clamp(64px,min(7.5vw,11.1vh),132px);line-height:1.01;letter-spacing:-.065em;font-weight:400}
+.salus-hero-carousel .salus-carousel-bottom-stack{grid-row:3;grid-column:1;margin:0;padding:0}
+.salus-hero-carousel .salus-hero-footer{grid-row:4;grid-column:1;margin:0;padding-top:16px}
+.salus-hero-carousel .salus-sculpture-depth{position:relative;grid-row:2 / 4;grid-column:1;justify-self:end;align-self:stretch;min-height:0;width:min(34vw,560px);height:100%;aspect-ratio:auto;left:auto;right:auto;top:auto;translate:none}
+.salus-carousel-images{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);width:100%;height:100%;align-items:center}
+.salus-carousel-image{grid-area:1 / 1;min-width:0;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:visibility 0s 800ms}
+.salus-carousel-image.is-active{opacity:1;visibility:visible;transition-delay:0s}
+.salus-carousel-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;max-width:100%}
+.salus-carousel-image .salus-carousel-team{height:78%;object-fit:cover;object-position:50% 35%;border:1px solid rgb(220 216 207 / .18)}
+.salus-carousel-copy,.salus-carousel-bottom-stack{display:grid}
+.salus-carousel-panel{grid-area:1 / 1;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity 450ms ease,transform 650ms cubic-bezier(.22,1,.36,1),visibility 0s 450ms}
+.salus-carousel-panel.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:120ms}
+
+.salus-carousel-bottom-stack{position:relative;z-index:3;margin-top:auto;padding-top:15px}
+.salus-carousel-bottom-stack .salus-hero-bottom-content{margin-top:0;padding-top:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:66%}
+.salus-carousel-bottom-stack .salus-hero-summary{flex:none;max-width:390px;padding-left:0;font-size:.84rem;line-height:1.75}
+.salus-hero-carousel .salus-hero-actions{align-items:center;gap:26px;flex-wrap:wrap}
+.salus-hero-carousel .salus-hero-line-italic{margin-left:clamp(36px,7vw,132px)}
+.salus-hero-carousel .salus-hero-line:last-child{margin-left:1.6vw}
+.salus-carousel-headline-panel{transition:visibility 0s 600ms}
+.salus-carousel-headline-panel.is-active{transition-delay:0s}
+.salus-carousel-controls{display:flex;align-items:center;gap:18px;flex-shrink:0}
+.salus-carousel-count{font-size:.65rem;letter-spacing:.13em;font-variant-numeric:tabular-nums}
+.salus-carousel-selectors{display:flex;gap:10px}
+.salus-carousel-selectors button{position:relative;width:42px;height:36px;padding:0;border:0;background:transparent;color:inherit}
+.salus-carousel-selectors button:before,.salus-carousel-progress{content:'';position:absolute;left:0;right:0;top:17px;height:1px;background:currentColor;opacity:.25}
+.salus-carousel-progress{opacity:0;transform:scaleX(0);transform-origin:left}
+.salus-carousel-selectors button[aria-pressed=true] .salus-carousel-progress{opacity:1;transform:scaleX(1)}
+.salus-hero-carousel[data-playing=true] button[aria-pressed=true] .salus-carousel-progress{animation:salus-slide-progress 5s linear both}
+@keyframes salus-slide-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.salus-hero-carousel .salus-hero-light{width:52%;height:94%;top:0;right:0;background:none}
+@media(min-width:761px) and (max-width:1100px){
+ .salus-hero-scene.salus-hero-carousel{height:clamp(580px,65vh,700px)}
+ .salus-hero-carousel .salus-hero-headline :is(h1,h2){font-size:clamp(56px,8vw,88px)}
+ .salus-carousel-bottom-stack .salus-hero-bottom-content{gap:12px;max-width:64%}
+ .salus-hero-carousel .salus-hero-actions{gap:20px}
+ .salus-hero-carousel .salus-hero-footer{gap:16px}
+}
+@media(max-width:760px){
+ .salus-hero-scene.salus-hero-carousel{height:auto;min-height:0;padding:24px var(--gutter) 20px;grid-template-rows:repeat(5,auto);row-gap:20px}
+ .salus-hero-carousel .salus-sculpture-depth{grid-row:2;justify-self:stretch;width:100%;height:clamp(245px,70vw,310px);max-width:none}
+ .salus-carousel-image .salus-carousel-justice{width:100%;height:100%;object-fit:contain}
+ .salus-carousel-image .salus-carousel-team{width:min(100%,330px);height:100%;object-fit:cover}
+ .salus-hero-carousel .salus-hero-headline{grid-row:3;margin:0;max-width:100%}
+ .salus-hero-carousel .salus-carousel-bottom-stack .salus-hero-bottom-content{max-width:100%;gap:0}
+ .salus-hero-carousel .salus-hero-headline :is(h1,h2){font-size:clamp(48px,13.8vw,62px);line-height:1.05;letter-spacing:-.065em}
+ .salus-hero-carousel .salus-carousel-bottom-stack{grid-row:4}
+ .salus-hero-carousel .salus-hero-actions{margin-top:20px;display:flex;align-items:center;gap:16px}
+ .salus-hero-carousel .salus-hero-line-italic{margin-left:9vw}
+ .salus-hero-carousel .salus-hero-line:last-child{margin-left:0}
+ .salus-hero-carousel .salus-hero-footer{grid-row:5;flex-wrap:wrap;row-gap:12px}
+ .salus-carousel-controls{margin-left:auto;gap:10px}
+ .salus-hero-carousel .salus-hero-index-meta{flex-basis:100%;max-width:none;text-align:left}
+ .salus-carousel-selectors button{width:26px}
+ .salus-hero-carousel .salus-hero-light{width:100%;height:65%;background-position:center top}
+}
+@media(prefers-reduced-motion:reduce){.salus-hero-carousel .salus-carousel-panel,.salus-hero-carousel .salus-carousel-image{transition:none;transform:none}.salus-hero-carousel .salus-carousel-progress{animation:none!important}}
+
+/* Retain motion targets and lighting. The supplied image replaces the old
+   CSS-drawn geometry and opaque vignette. */
+.salus-hero-carousel .salus-hero-grid{border:0}
+.salus-hero-carousel .salus-hero-grid::before,.salus-hero-carousel .salus-hero-grid::after{content:none}
+.salus-hero-carousel .salus-hero-vignette{background:none}
+@media(max-width:760px){.salus-hero-scene.salus-hero-carousel{background-position:65% center}}
+
+.salus-team-background{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.salus-team-background img{object-fit:cover;object-position:center 40%}
+.salus-team-background::after{content:'';position:absolute;inset:0;background:none}
+.salus-hero-carousel[data-slide="2"]{background-image:none}
+.salus-hero-carousel[data-slide="2"] .salus-hero-kicker,
+.salus-hero-carousel[data-slide="2"] .salus-hero-grid,
+.salus-hero-carousel[data-slide="2"] .salus-hero-light{visibility:hidden}
+.salus-hero-carousel[data-slide="2"] .salus-hero-cta{min-height:44px;width:auto;max-width:none;padding:11px 18px;gap:24px;font-size:.74rem}
+.salus-hero-carousel[data-slide="2"] .salus-hero-summary{color:var(--brand-ivory);text-shadow:0 1px 8px rgb(0 0 0 / .5)}
+@media(max-width:760px){
+ .salus-team-background img{object-position:52% center}
+ .salus-hero-carousel[data-slide="2"] .salus-hero-actions{min-height:56px}
+ .salus-hero-carousel[data-slide="2"] .salus-carousel-bottom-stack{padding-bottom:10px}
+}

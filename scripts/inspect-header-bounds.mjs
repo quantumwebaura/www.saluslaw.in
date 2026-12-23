@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+for(const name of ['Logo Mark Brown','Word Mark Brown']){
+const svg=fs.readFileSync(`public/brand/logo/Salus Law Logo SVG/${name}.svg`,'utf8');const [,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);const factor=4,c=createCanvas(Math.ceil(w*factor),Math.ceil(h*factor)),ctx=c.getContext('2d');ctx.drawImage(await loadImage(Buffer.from(svg)),0,0,w*factor,h*factor);const {data}=ctx.getImageData(0,0,c.width,c.height);const bands=[];let start=null,x0=c.width,x1=0;for(let y=0;y<c.height;y++){let ink=false;for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>32){ink=true;x0=Math.min(x0,x);x1=Math.max(x1,x);}if(ink&&start===null)start=y;if(!ink&&start!==null){bands.push([start/factor,y/factor]);start=null;}}if(start!==null)bands.push([start/factor,c.height/factor]);console.log(name,JSON.stringify({viewBox:[w,h],x:[x0/factor,(x1+1)/factor],bands}));}

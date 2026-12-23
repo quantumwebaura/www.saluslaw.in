@@ -1,0 +1,29 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 32px 0 28px;
+  text-align: center;
+}
+
+.heading h1, .heading h2 {
+  font-size: clamp(36px, 5vw, 76px);
+}
+
+.heading p {
+  max-width: 680px;
+  font-size: .95rem;
+  line-height: 1.8;
+}
+
+.note {
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .heading {
+    gap: 12px;
+    margin: 0;
+  }
+}

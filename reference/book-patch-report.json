@@ -1,0 +1,19 @@
+{
+  "report": [
+    {
+      "width": 1440,
+      "bookCount": 13,
+      "materialSamples": 310,
+      "binding": "1f1f1f",
+      "layoutUnchanged": true
+    },
+    {
+      "width": 390,
+      "bookCount": 13,
+      "materialSamples": 408,
+      "binding": "1f1f1f",
+      "layoutUnchanged": true
+    }
+  ],
+  "errors": []
+}

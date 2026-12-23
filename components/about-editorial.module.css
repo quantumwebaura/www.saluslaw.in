@@ -1,0 +1,68 @@
+.hero, .philosophy, .values, .heritage { color: var(--brand-brown); background: var(--brand-ivory); }
+.hero { padding: clamp(64px, 7vw, 110px) var(--gutter) 0; }
+.heroCopy { text-align: center; max-width: 1040px; margin: 0 auto clamp(40px, 4.5vw, 68px); }
+.label { opacity: .7; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(48px, 5.5vw, 86px); line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
+.hero h1 em { display: block; }
+.heroCopy p { max-width: 580px; margin: 28px auto 0; font-size: 1rem; line-height: 1.8; opacity: .8; }
+.heroImage { position: relative; width: 100%; height: clamp(280px, 32vw, 470px); overflow: hidden; background: var(--brand-brown); }
+.heroImage img { object-fit: cover; object-position: center 47%; }
+.philosophy { padding: clamp(64px, 8vw, 120px) var(--gutter); display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 8vw, 120px); }
+.philosophy h2 { font-size: clamp(40px, 4.3vw, 66px); line-height: 1.1; max-width: 440px; }
+.philosophy h2 em { display: block; }
+.philosophyCopy p { font-size: 1.04rem; line-height: 1.9; }
+.philosophyCopy p + p { margin-top: 22px; }
+.values { padding: 0 var(--gutter) clamp(70px, 8vw, 120px); }
+.valuesHeader { text-align: center; border-top: 1px solid var(--brand-line); padding-top: clamp(56px, 6vw, 88px); margin-bottom: clamp(40px, 5vw, 72px); }
+.valuesHeader h2 { font-size: clamp(42px, 4.6vw, 70px); line-height: 1.1; }
+.valuesHeader p { margin: 22px auto 0; max-width: 540px; font-size: .98rem; opacity: .8; }
+.valuesComposition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.valuesColumn { display: grid; gap: 32px; padding-top: 20px; }
+.value { min-width: 0; }
+.value + .value { padding-top: 32px; border-top: 1px solid var(--brand-line); }
+.valueMeta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.valueMeta > span { font-family: var(--font-functional); font-size: 20px; opacity: .48; }
+.value h3 { font-family: var(--font-functional); font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15; margin-bottom: 14px; }
+.value > p { font-size: .95rem; line-height: 1.8; opacity: .83; }
+.justiceImage { margin: 0; padding: 0; overflow: hidden; align-self: stretch; contain: size; display: flex; flex-direction: column; }
+.justiceImage img { width: 100%; height: 0; min-height: 0; flex: 1; object-fit: cover; object-position: center; }
+.details { margin-top: 18px; }
+.details summary { display: flex; justify-content: space-between; gap: 12px; cursor: pointer; font-size: .73rem; list-style: none; padding: 8px 0; }
+.details summary::-webkit-details-marker { display: none; }
+.details[open] summary > span[aria-hidden] { transform: rotate(45deg); }
+.details p { font-size: .87rem; line-height: 1.8; }
+.note { padding: 16px 0; border-top: 1px solid var(--brand-line); }
+.note strong { display: block; font-family: var(--font-functional); font-size: 20px; font-weight: 400; }
+.note > span { display: block; font-size: .75rem; opacity: .75; margin-top: 4px; }
+.principle { padding-top: 20px; }
+.principle h4 { font-family: var(--font-functional); font-size: 24px; font-weight: 400; margin: 0 0 12px; }
+.principle blockquote { margin: 20px 0; font-family: var(--font-display); font-size: 21px; line-height: 1.4; }
+.focus { display: block; font-size: .6rem; letter-spacing: .08em; line-height: 1.6; margin-top: 18px; }
+.principle ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.principle li { border-top: 1px solid var(--brand-line); padding: 12px 0; font-size: .8rem; line-height: 1.7; }
+.heritage { padding: 0 var(--gutter) clamp(64px, 7vw, 104px); }
+.heritage > section { margin-top: 0; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1050px) {
+  .valuesComposition { gap: 24px; grid-template-columns: 1fr 1fr 1fr; }
+  .value h3 { font-size: 27px; }
+  .value > p { font-size: .9rem; }
+  .valuesColumn { padding-top: 0; }
+  .philosophy { gap: 40px; }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 56px; }
+  .hero h1 { font-size: clamp(39px, 9vw, 60px); }
+  .heroImage { height: 280px; }
+  .heroCopy p { font-size: .95rem; }
+  .philosophy { grid-template-columns: 1fr; gap: 30px; }
+  .philosophy h2 em { display: inline; }
+  .philosophyCopy p { font-size: 1rem; }
+  .valuesComposition { display: flex; flex-direction: column; gap: 36px; }
+  .justiceImage { order: -1; width: min(100%, 340px); align-self: center; contain: none; }
+  .justiceImage img { height: clamp(280px, 85vw, 360px); flex: none; object-fit: cover; }
+  .valuesColumn { width: 100%; gap: 28px; }
+  .valuesColumn:last-child { border-top: 1px solid var(--brand-line); padding-top: 28px; }
+  .value + .value { padding-top: 28px; }
+  .valuesHeader h2 { font-size: clamp(38px, 9vw, 54px); }
+}

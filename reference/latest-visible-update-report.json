@@ -1,0 +1,26 @@
+{
+  "url": "http://localhost:3000/",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "hero": "actual background image visible on both slides",
+      "about": "one line, no label, hover preserved",
+      "practice": "one line, redundant elements removed, all 11 books tested"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "hero": "actual background image visible on both slides",
+      "about": "one line, no label, hover preserved",
+      "practice": "one line, redundant elements removed, all 11 books tested"
+    }
+  ],
+  "background": {
+    "url": "http://localhost:3000/cinematic/minimalist-sepia-geometric-hud.png",
+    "status": 200,
+    "sha256": "0b1faee209627b54e60133d2fe05d78e3c0708cabc03a031d79bf69dc3250a47",
+    "matchesOriginal": true
+  },
+  "errors": []
+}

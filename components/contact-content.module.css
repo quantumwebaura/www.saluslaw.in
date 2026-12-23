@@ -1,0 +1,84 @@
+.layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 76px); }
+.careers, .form { min-width: 0; }
+.careers { color: var(--brand-brown); }
+.careers h2, .form h2 { font-size: clamp(36px, 3.5vw, 54px); margin: 20px 0 30px; }
+.careers p { max-width: 560px; font-size: 1rem; line-height: 1.85; }
+.careers p + p { margin-top: 22px; }
+.action { margin-top: 32px; padding: clamp(24px, 3vw, 40px); background: var(--brand-brown); color: var(--brand-ivory); --text-body: var(--brand-ivory); --text-heading: var(--brand-ivory); }
+.action h3 { font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 18px; }
+.emailContact { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: inherit; }
+.emailContact svg { flex-shrink: 0; }
+.email { font-size: 1.15rem; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: transparent; transition: text-decoration-color .25s; }
+.email:hover { text-decoration-color: currentColor; }
+.placeholder { font-size: .95rem; line-height: 1.7; }
+header.hero h1 { white-space: normal; text-wrap: balance; }
+@media(max-width:760px) {
+  .layout { grid-template-columns: 1fr; gap: 36px; }
+
+  .form:global(.form-card) {
+    padding-top: 24px;
+  }
+
+  .form:global(.form-card) h2 {
+    margin-block: 0 12px;
+  }
+
+  .form :global(.form-note) {
+    margin-top: 14px;
+  }
+
+  .form :global(.contact-form) > :global(.form-note) {
+    margin: 0 0 2px;
+  }
+
+  .form :global(.contact-form),
+  .form :global(.form-pair) {
+    gap: 14px;
+  }
+
+  .form :global(.contact-form) label {
+    min-width: 0;
+    gap: 6px;
+    color: var(--brand-brown);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .form :global(.contact-form) :is(input, textarea) {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgb(52 33 27 / .54);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--brand-ivory) 75%, white);
+    color: var(--brand-charcoal);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .form :global(.contact-form) textarea {
+    min-height: 112px;
+  }
+
+  .form :global(.contact-form) :is(input, textarea):focus {
+    border-color: var(--brand-brown);
+    outline: 2px solid rgb(52 33 27 / .28);
+    outline-offset: 1px;
+  }
+
+  .form :global(.contact-form) :global(.button) {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  .form :global(.contact-form) :global(.button):focus-visible {
+    outline: 2px solid var(--brand-brown);
+    outline-offset: 2px;
+  }
+}
+@media(prefers-reduced-motion:reduce) { .email { transition: none; } }

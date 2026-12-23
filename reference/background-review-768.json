@@ -1,0 +1,83 @@
+{
+  "sourceError": {
+    "max": 0,
+    "mean": 0
+  },
+  "samples": [
+    {
+      "time": 0.25843,
+      "meanSeamDelta": 0.7166666666666667,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 0.661681,
+      "meanSeamDelta": 0.6166666666666667,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 1.07821,
+      "meanSeamDelta": 0.5833333333333334,
+      "maxSeamDelta": 2
+    },
+    {
+      "time": 1.494211,
+      "meanSeamDelta": 0.55,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 1.895393,
+      "meanSeamDelta": 0.5370370370370371,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 2.31297,
+      "meanSeamDelta": 0.55,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 2.727357,
+      "meanSeamDelta": 0.6833333333333333,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 3.128447,
+      "meanSeamDelta": 0.6,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 3.543875,
+      "meanSeamDelta": 0.6,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 3.944745,
+      "meanSeamDelta": 0.5666666666666667,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 4.358378,
+      "meanSeamDelta": 0.55,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 4.775261,
+      "meanSeamDelta": 0.7,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 5.190151,
+      "meanSeamDelta": 0.6666666666666666,
+      "maxSeamDelta": 2
+    },
+    {
+      "time": 5.591137,
+      "meanSeamDelta": 0.6,
+      "maxSeamDelta": 3
+    },
+    {
+      "time": 5.991342,
+      "meanSeamDelta": 0.6833333333333333,
+      "maxSeamDelta": 2
+    }
+  ]
+}
