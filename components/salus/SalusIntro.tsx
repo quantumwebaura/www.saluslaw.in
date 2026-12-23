@@ -17,6 +17,7 @@
         disablePictureInPicture disableRemotePlayback
         onPlaying={event => { event.currentTarget.dataset.playing = "true"; }}
         onEnded={onEnded} onError={onError} />
+      <canvas className="salus-intro-canvas" aria-hidden="true" />
     </div>
   );
 }

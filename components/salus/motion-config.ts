@@ -2,7 +2,6 @@
 export const salusMotion = {
   failSafeMs: 20000,
   sessionKey: "salus:intro-seen:v4",
-  videoFrame: { x: 128, y: 64, width: 1024, height: 592 },
   handoff: { logoReveal: 0.65, hold: 0.3, move: 1.0 },
   pointer: { travelPx: 8, linePx: 7, returnSeconds: 1.2 },
   scroll: { sculptureDepth: 0.12, sculptureTravel: 65, textTravel: 20 },
@@ -10,7 +9,7 @@ export const salusMotion = {
 
 export const salusIntroVideo = {
   portraitQuery: "(width < 768px), (768px <= width < 1024px) and (max-aspect-ratio: 4/5)",
-  // Match the decoded edges of each video while it is contained in the viewport.
+  // The cover uses these colours until the first composited frame is available.
   landscape: { src: "/videos/salus-loading-desktop.mp4", background: "#37231A" },
   portrait: { src: "/videos/salus-loading-mobile.mp4", background: "#37231C" },
 } as const;

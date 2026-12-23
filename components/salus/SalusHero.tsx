@@ -5,6 +5,7 @@ import type { gsap as Gsap } from "gsap";
 import SalusIntro from "./SalusIntro";
 import HeroCarousel from "./HeroCarousel";
 import { salusIntroVideo, salusMotion } from "./motion-config";
+import { attachVideoBackground } from "./video-background";
 
 // The small pre-hydration guard also recovers if the animation chunk cannot load.
 declare global {
@@ -24,7 +25,8 @@ export default function SalusHero() {
     if (!scope) return;
     const intro = scope.querySelector<HTMLElement>(".salus-intro");
     const video = intro?.querySelector<HTMLVideoElement>("video");
-    if (!intro || !video) return;
+    const canvas = intro?.querySelector<HTMLCanvasElement>("canvas");
+    if (!intro || !video || !canvas) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     shouldPlayIntro.current ??= !window.__salusIntroSeen && document.documentElement.dataset.salusIntro === "pending";
     const playIntro = shouldPlayIntro.current;
@@ -33,6 +35,7 @@ export default function SalusHero() {
     let fading = false;
     let context: ReturnType<typeof Gsap.context> | undefined;
     let removeInteractions = () => {};
+    let removeVideoBackground = () => {};
     const lockedElements: Array<{ node: HTMLElement; inert: boolean }> = [];
     const previousOverflow = document.body.style.overflow;
     const previousPadding = document.body.style.paddingRight;
@@ -75,6 +78,7 @@ export default function SalusHero() {
       scope.dataset.ambientPaused = String(document.hidden || media.matches);
       intro.setAttribute("aria-hidden", "true");
       intro.style.visibility = "hidden";
+      removeVideoBackground();
       release();
       setIntroMounted(false);
       if (focus || intro.contains(document.activeElement)) scope.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
@@ -121,6 +125,7 @@ export default function SalusHero() {
       window.__salusIntroGuard = window.setTimeout(timeout, salusMotion.failSafeMs);
       if (media.matches) dismiss("reduced-motion");
       else {
+        removeVideoBackground = attachVideoBackground(canvas, video);
         video.muted = true;
         // The portrait clip preserves the intended framing on narrow tablets too.
         video.src = window.matchMedia(salusIntroVideo.portraitQuery).matches
@@ -217,6 +222,7 @@ export default function SalusHero() {
       window.clearTimeout(fadeFallback);
       cancelAnimationFrame(markFrame);
       intro.removeEventListener("transitionend", finishFade);
+      removeVideoBackground();
       video.pause();
       video.removeEventListener("canplay", startPlayback);
       removeInteractions();

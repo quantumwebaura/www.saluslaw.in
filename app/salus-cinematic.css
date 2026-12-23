@@ -100,6 +100,8 @@ html:is([data-salus-intro=pending],[data-salus-intro=revealing]) .salus-experien
 .salus-intro-video{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;border:0;margin:0;padding:0;visibility:hidden;pointer-events:none}
 .salus-intro-video[data-playing=true]{visibility:inherit}
 .salus-intro-video::-webkit-media-controls{display:none!important}
+.salus-intro-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;visibility:hidden;pointer-events:none}
+.salus-intro-canvas[data-ready=true]{visibility:inherit}
 html[data-salus-intro=pending] .salus-hero-scene [data-hero-reveal]{opacity:0;visibility:hidden}
 html[data-salus-intro=pending] .salus-hero-scene *{animation-play-state:paused!important}
 .salus-experience[data-intro-bypass=true] .salus-artwork-reveal,.salus-experience[data-intro-bypass=true] .salus-artwork-light{animation:none!important}
